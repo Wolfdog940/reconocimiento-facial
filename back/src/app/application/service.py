@@ -28,6 +28,7 @@ def summary(p: Person):
         quality=round(mean(s.face.quality for s in p.samples), 3),
         coverage=len({s.sector for s in p.samples if s.sector >= 0}),
         total=SECTORS,
+        expressions=p.expressions,
     )
 
 
@@ -119,6 +120,9 @@ class Service:
 
     def person(self, id):
         return summary(self.gallery.get(id))
+
+    def reset_expressions(self, id: str) -> None:
+        self.gallery.reset_expressions(id)
 
     async def edit(
         self,

@@ -14,6 +14,7 @@ class Profile(Base):
     created: Mapped[str]
     updated: Mapped[str]
     admin_grant: Mapped[bytes | None]
+    expressions: Mapped[bytes | None]
 
 
 class Template(Base):

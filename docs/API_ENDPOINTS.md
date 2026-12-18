@@ -15,11 +15,20 @@ Mismo origen en /api. Esquema en /openapi.json. JSON salvo imágenes binarias. T
 |POST|/people|scan UUID y name de 1 a 80 caracteres. Valida de nuevo y guarda o sustituye atómicamente el destino del escaneo. 201|
 |GET|/people|q opcional y page desde 1. Devuelve total e items de hasta 12 personas|
 |GET, PATCH, DELETE|/people/{id}|Ficha, modificación con name o borrado en cascada 204|
+|DELETE|/people/{id}/expressions|Sin cuerpo. Reinicia los recuentos de la ficha indicada. Devuelve 204 incluso si ya estaban vacíos. Requiere sesión y UUID válido.|
 |POST|/recognize|JPEG, PNG o WebP binario, máximo 8 MiB y 16 MP|
 |WS|/video|Una imagen binaria por respuesta. Cierre 1008 para sesión u origen no autorizado y 1013 al alcanzar el límite|
 |GET|/events|SSE health con instantánea periódica y secuencia reanudable con Last-Event-ID. No hay historial|
 
 En reconocimiento, faces contiene track, box normalizada [izquierda, arriba, ancho, alto], known, name y score de similitud o null sin referencias. Los identificadores de seguimiento solo valen para la conexión. Los vectores nunca salen por la API.
+
+Cada rostro incluye `expression`, con valor nulo si no se identifica o no hay
+clasificación válida. Las fichas incluyen `expressions`, un mapa de recuentos
+acumulados por etiqueta. Las claves ausentes equivalen a cero. Las etiquetas son
+`happy`, `neutral`, `surprised`, `sad`, `angry`, `fearful` y `disgust`.
+Se suma una observación por identidad e imagen o como máximo una por segundo
+por identidad y conexión de vídeo. El reinicio usa los errores comunes 401,
+403, 404, 422 y 503 y conserva la ficha, las muestras y el rol.
 
 ## Errores
 Cada fallo contiene detail en castellano, code, status y requestId. Los fallos de un fotograma WS siguen este mismo contrato.

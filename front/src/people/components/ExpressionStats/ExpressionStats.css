@@ -1,0 +1,72 @@
+.expression-stats {
+  grid-column: 2 / -1;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.expression-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.expression-heading h4 {
+  font-weight: 600;
+}
+.expression-heading > span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.expression-heading .icon {
+  margin-left: auto;
+}
+.expression-heading .icon:disabled {
+  cursor: default;
+}
+.expression-stats dl {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+  text-align: center;
+}
+.expression-stats dl > div {
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 10px 6px;
+}
+.expression-stats dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.expression-stats dt span {
+  display: block;
+  font-size: 22px;
+}
+.expression-stats dd {
+  font-size: 15px;
+  font-weight: 600;
+}
+.expression-stats dd::after,
+.expression-stats dd span {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+}
+.expression-stats dd span {
+  position: relative;
+  background: var(--accent);
+  margin-top: 7px;
+}
+.expression-stats dd::after {
+  content: "";
+  margin-top: -4px;
+  background: var(--line);
+}
+@media (max-width: 760px) {
+  .expression-stats {
+    grid-column: 1 / -1;
+  }
+  .expression-stats dl {
+    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  }
+}

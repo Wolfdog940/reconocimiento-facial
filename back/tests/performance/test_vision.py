@@ -36,6 +36,7 @@ def test_profiles(tier, monkeypatch, photos):
     a, b, pair, blank = photos
     faces, meta = analyze(pair, "image")
     assert len(faces) == 2 and all(f.valid() for f in faces)
+    assert all(f.expression for f in faces)
     assert bool(faces[0].deep) == (tier == "top")
     print("perfil", info, "arranque y foto", perf_counter() - start)
     if tier == "light":
@@ -44,6 +45,7 @@ def test_profiles(tier, monkeypatch, photos):
         for photo in [a, b]:
             face = analyze(photo, "scan")[0][0]
             assert face.valid() and face.quality >= 0.55 and face.photo
+            assert face.expression is None
         assert analyze(Path("tests/images/astronaut.png").read_bytes(), "scan")[0][0].warning
         times = []
         for _ in range(8):

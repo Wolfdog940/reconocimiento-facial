@@ -1,3 +1,4 @@
+import json
 from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -7,7 +8,8 @@ from uuid import uuid4
 import numpy as np
 from alembic import command
 from alembic.config import Config
-from sqlalchemy import create_engine, delete, event, inspect, select
+from sqlalchemy import create_engine, delete, event, inspect, select, update
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.domain.errors import Conflict, KeyFailure, Missing, StorageFailure
@@ -63,6 +65,9 @@ class Repository:
                     [],
                     p.admin_grant is not None
                     and vault.open(p.admin_grant, p.id + "admin") == b"admin",
+                    expressions=json.loads(vault.open(p.expressions, p.id + "expressions"))
+                    if p.expressions is not None
+                    else {},
                 )
             for t in db.scalars(select(Template)):
                 if t.model not in (MODEL, MODEL + "+r50@4c06341c"):
@@ -149,6 +154,7 @@ class Repository:
                 photo,
                 clean,
                 old.admin if old else False,
+                expressions=old.expressions if old else {},
             )
             with Session(self.db) as db, db.begin():
                 db.merge(
@@ -201,6 +207,40 @@ class Repository:
                 p.updated = person.updated
             self.people[id] = person
             return person
+
+    def record_expressions(self, observations: dict[str, str]) -> None:
+        with self.lock:
+            changes = {}
+            for id, label in observations.items():
+                # La ficha puede haberse eliminado después de comparar los vectores.
+                if id in self.people:
+                    counts = self.people[id].expressions.copy()
+                    counts[label] = counts.get(label, 0) + 1
+                    changes[id] = counts
+            try:
+                self._write_expressions(changes)
+            except SQLAlchemyError as exc:
+                # El canal de vídeo no pasa por el middleware de errores HTTP.
+                raise StorageFailure(
+                    "No se pudieron guardar las estadísticas de expresiones."
+                ) from exc
+
+    def reset_expressions(self, id: str) -> None:
+        with self.lock:
+            self.get(id)
+            self._write_expressions({id: {}})
+
+    def _write_expressions(self, changes: dict[str, dict[str, int]]) -> None:
+        with Session(self.db) as db, db.begin():
+            for id, counts in changes.items():
+                data = (
+                    self.vault.seal(json.dumps(counts).encode(), id + "expressions")
+                    if counts
+                    else None
+                )
+                db.execute(update(Profile).where(Profile.id == id).values(expressions=data))
+        for id, counts in changes.items():
+            self.people[id] = replace(self.people[id], expressions=counts)
 
     def delete(self, id: str):
         with self.lock:

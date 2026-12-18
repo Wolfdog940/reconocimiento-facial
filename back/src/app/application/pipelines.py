@@ -35,6 +35,7 @@ class RecognitionPipeline(FacePipeline[list[dict]]):
         super().__init__(vision, gallery)
         self.threshold = threshold
         self.tracker = Tracker() if live else None
+        self.last_sample: dict[str, float] = {}
 
     @property
     def mode(self):
@@ -43,19 +44,33 @@ class RecognitionPipeline(FacePipeline[list[dict]]):
     def consume(self, faces: list[Face]) -> list[dict]:
         rankings, ids = self.gallery.compare(faces)
         matches = []
-        for ranking in rankings:
+        for face, ranking in zip(faces, rankings, strict=True):
             score = ranking[0][0] if ranking else None
             if (
                 score is not None
                 and score >= self.threshold
                 and (len(ranking) < 2 or score - ranking[1][0] >= 0.035)
             ):
-                matches.append(Match(ranking[0][1], ranking[0][2], score))
+                matches.append(Match(ranking[0][1], ranking[0][2], score, face.expression))
             else:
                 matches.append(Match(None, "Desconocido", score))
+        now = monotonic()
+        # Solo coincidencias del fotograma actual, nunca rastros retenidos en pantalla.
+        self.record(matches, now)
         if self.tracker:
-            return self.tracker.update(faces, matches, monotonic(), ids)
+            return self.tracker.update(faces, matches, now, ids)
         return [result(i, f.box, m) for i, (f, m) in enumerate(zip(faces, matches, strict=True), 1)]
+
+    def record(self, matches: list[Match], now: float) -> None:
+        self.last_sample = {key: t for key, t in self.last_sample.items() if now - t < 1}
+        observations: dict[str, str] = {}
+        for match in sorted(matches, key=lambda m: m.score or 0, reverse=True):
+            if match.person and match.expression and match.person not in self.last_sample:
+                observations.setdefault(match.person, match.expression)
+        if observations:
+            self.gallery.record_expressions(observations)
+            if self.tracker:
+                self.last_sample.update(dict.fromkeys(observations, now))
 
 
 class RegistrationPipeline(FacePipeline[dict]):

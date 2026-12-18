@@ -32,14 +32,14 @@ export default defineConfig({
       },
     },
   ],
-  webServer: {
+  webServer: [8765, 8766].map((port) => ({
     command:
       (windows ? ".venv\\Scripts\\python.exe" : ".venv/bin/python") +
-      " e2e_server.py",
+      " e2e_server.py" + (port === 8766 ? " --expressions" : ""),
     cwd: "../back",
     env: { PYTHONPATH: "src" },
-    url: baseURL + "/api/health",
+    url: "http://127.0.0.1:" + port + "/api/health",
     timeout: 120000,
     reuseExistingServer: false,
-  },
+  })),
 });

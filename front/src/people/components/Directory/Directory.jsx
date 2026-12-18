@@ -8,6 +8,7 @@ import { useState, useEffect } from "react";
 import { list } from "../../services/people";
 
 import Edit from "../Edit/Edit";
+import ResetExpressions from "../ResetExpressions/ResetExpressions";
 import "../../styles/people.css";
 export default function Directory() {
   const [q, query] = useState(""),
@@ -62,8 +63,19 @@ export default function Directory() {
           select={select}
         />
       )}
-      {selected && (
-        <Edit {...selected} close={() => select(null)} changed={changed} />
+      {selected?.resetting ? (
+        <ResetExpressions
+          person={selected.person}
+          close={() => select(null)}
+          changed={() => {
+            select(null);
+            reload((n) => n + 1);
+          }}
+        />
+      ) : (
+        selected && (
+          <Edit {...selected} close={() => select(null)} changed={changed} />
+        )
       )}
     </Panel>
   );

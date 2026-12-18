@@ -14,6 +14,11 @@ py -3.13 install.py --dev
 
 El instalador usa un entorno propio en back/.venv. Resuelve la variante de ONNX Runtime, instala las dependencias fijadas, comprueba los modelos y compila React. Descarga unos 692 MB de archivos de modelos la primera vez. La variante NVIDIA requiere espacio adicional para CUDA y cuDNN. La opción --dev incluye pruebas y sus fotografías públicas. En instalaciones de uso local puede omitirse.
 
+Si ya tenías Iris instalado antes de incorporar las expresiones, ejecuta una vez
+`back\.venv\Scripts\python.exe back\assets.py` y recompila la interfaz con
+`npm.cmd --prefix front run build`. El arranque añade la columna de estadísticas
+a las fichas existentes, que empiezan sin detecciones.
+
 Para iniciar el servicio después de instalar
 
 ```powershell
@@ -34,6 +39,25 @@ En Linux usar `python3.13` en lugar de `py -3.13`, con libGL, GLib, libgomp y li
 6. Cerrar la sesión con el botón superior. La sesión de administración dura una hora.
 
 La cámara requiere permiso del navegador y un contexto seguro. Para desarrollo local funcionan localhost y 127.0.0.1. La aplicación no publica el puerto en la red local. Un dispositivo móvil físico necesita un origen HTTPS configurado, con proxy compatible con WebSockets y SSE. No exponer la configuración inicial en una red compartida.
+
+## Expresiones faciales
+
+En **Reconocimiento**, al iniciar la cámara verás un icono y el nombre de la
+expresión estimada debajo del recuadro de cada persona identificada, también
+en pantalla completa. En **Personas** puedes consultar el número de detecciones y el
+porcentaje de cada categoría sobre el total de esa ficha. Por ejemplo, 3 sonrisas
+clasificadas como alegría entre 12 detecciones representan el 25 %. Los porcentajes
+se redondean a un decimal. Son frecuencias de las etiquetas del modelo y no
+demuestran el estado emocional de la persona.
+
+Con el consentimiento de las personas registradas, se cuenta una muestra por
+persona en cada imagen y como máximo una por segundo en cada conexión de vídeo.
+Se excluyen desconocidos, registro e inicio de sesión. Solo se guardan recuentos
+cifrados, sin imágenes nuevas ni cronología. El resumen de sesión es independiente.
+Los recuentos se mantienen al cerrar Iris, editar la ficha o repetir el escaneo.
+Para empezar de cero pulsa el icono de flecha circular junto a **Expresiones**
+y confirma **Reiniciar**. Solo se borran las estadísticas de esa persona.
+Eliminar la ficha también elimina sus estadísticas.
 
 ## Rendimiento automático
 
@@ -86,7 +110,7 @@ npm.cmd run test:e2e
 npm.cmd audit
 ```
 
-Playwright usa Chrome instalado en Windows y Chromium en Linux. Instalar el navegador de pruebas en Linux con `npx playwright install --with-deps chromium`. El servidor de pruebas se ejecuta en el puerto 8765 con base y secretos temporales independientes. La prueba de arquitectura de frontend comprueba las importaciones y el JSX de las páginas.
+Playwright usa Chrome instalado en Windows y Chromium en Linux. Instalar el navegador de pruebas en Linux con `npx playwright install --with-deps chromium`. Los servidores de pruebas usan los puertos 8765 (galería vacía) y 8766 (expresiones) con bases y secretos temporales independientes. La prueba de arquitectura de frontend comprueba las importaciones y el JSX de las páginas.
 
 Para desarrollo con recarga, mantener el backend activo en el puerto 8000 y ejecutar `npm.cmd run dev` en front. Acceder por http://localhost:5173. Vite redirige /api y los WebSockets al backend. En Visual Studio Code, seleccionar el intérprete de back/.venv y utilizar las configuraciones Iris de FastAPI y React en .vscode. Para publicar cambios en el servidor local recompilar front y reiniciar el servicio.
 

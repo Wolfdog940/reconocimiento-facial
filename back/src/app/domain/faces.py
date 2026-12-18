@@ -22,6 +22,7 @@ class Face:
     warning: str = ""
     photo: bytes = b""
     deep: Vector = ()
+    expression: str | None = None
 
     def valid(self):
         return (
@@ -51,6 +52,7 @@ class Person:
     photo: bytes
     samples: list[Sample]
     admin: bool = False
+    expressions: dict[str, int] = field(default_factory=dict)
 
     def score(self, vector: Vector) -> float:
         return combined(

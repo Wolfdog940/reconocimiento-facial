@@ -36,6 +36,12 @@ def download(url, path, sha):
 
 if __name__ == "__main__":
     download(
+        "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/"
+        "facial_expression_recognition/facial_expression_recognition_mobilefacenet_2022july.onnx",
+        MODELS / "expressions.onnx",
+        "4f61307602fc089ce20488a31d4e4614e3c9753a7d6c41578c854858b183e1a9",
+    )
+    download(
         "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
         MODELS / "face_landmarker.task",
         "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",

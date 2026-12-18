@@ -20,7 +20,8 @@
 }
 .directory article {
   border-top: 1px solid var(--line);
-  display: flex;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
   align-items: center;
   gap: 18px;
   padding: 18px 0;
@@ -35,7 +36,7 @@
   font-size: 14px;
   margin-top: 6px;
 }
-.directory article div:last-child {
+.directory .person-actions {
   margin-left: auto;
 }
 .directory .icon {
@@ -57,7 +58,7 @@
     width: 52px;
     height: 52px;
   }
-  .directory article div:last-child {
+  .directory .person-actions {
     grid-column: 2;
   }
 }

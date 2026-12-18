@@ -1,5 +1,6 @@
 .media {
   position: absolute;
+  container-type: size;
   pointer-events: none;
 }
 .media video,
@@ -18,7 +19,7 @@
   border-radius: 12px;
   transition: all 0.11s linear;
 }
-.box span {
+.box .face-name {
   position: absolute;
   padding: 3px 7px;
   font-size: 12px;
@@ -34,6 +35,34 @@
 .box.known {
   border-color: #47efad;
 }
-.box.known span {
+.box.known .face-name {
   background: #47efad;
+}
+.face-expression {
+  position: absolute;
+  /* Centrar bajo el rostro sin recortar la etiqueta en los bordes del vídeo. */
+  left: 50%;
+  top: min(calc(100% + 8px), calc(100cqh - var(--face-top) - 44px));
+  translate: clamp(
+      4px - var(--face-center),
+      -50%,
+      100cqw - var(--face-center) - 100% - 4px
+    )
+    0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  white-space: nowrap;
+  border: 1px solid #47efad;
+  border-radius: 20px;
+  background: #081426ed;
+  color: white;
+  box-shadow: 0 2px 8px #0004;
+  font-size: clamp(13px, 2cqw, 16px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.face-expression span {
+  font-size: 1.35em;
 }

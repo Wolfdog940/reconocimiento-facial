@@ -3,6 +3,7 @@ import { Pencil, Trash2, ScanFace } from "lucide-react";
 import { rescan } from "../../../router/paths";
 import Status from "../../../components/Status/Status";
 import Action from "../../../components/Action/Action";
+import ExpressionStats from "../ExpressionStats/ExpressionStats";
 export default function Person({ person: p, select }) {
   return (
     <article>
@@ -13,11 +14,11 @@ export default function Person({ person: p, select }) {
           {p.admin ? "Administrador" : "Persona"}
         </Status>
         <p>
-          {p.samples} muestras · Calidad {Math.round(p.quality * 100)} % ·
-          Cobertura {p.coverage}/{p.total}
+          {p.samples} {p.samples === 1 ? "muestra" : "muestras"} · Calidad{" "}
+          {Math.round(p.quality * 100)} % · Cobertura {p.coverage}/{p.total}
         </p>
       </div>
-      <div className="flex gap-2">
+      <div className="person-actions flex gap-2">
         <Action
           variant="icon"
           title="Editar nombre y tipo de perfil"
@@ -39,6 +40,10 @@ export default function Person({ person: p, select }) {
           icon={Trash2}
         />
       </div>
+      <ExpressionStats
+        person={p}
+        reset={() => select({ person: p, resetting: true })}
+      />
     </article>
   );
 }

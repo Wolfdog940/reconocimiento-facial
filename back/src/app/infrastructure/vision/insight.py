@@ -78,6 +78,15 @@ def align(img, points):
     return cv2.warpAffine(img, mat, (112, 112))
 
 
+def expression(model, aligned):
+    # Orden de salida de Progressive Teacher (OpenCV Zoo, julio de 2022).
+    labels = ("angry", "disgust", "fearful", "happy", "neutral", "sad", "surprised")
+    scores = forward(model, aligned, 1 / 127.5)[0].ravel()
+    if not np.isfinite(scores).all():
+        return None
+    return labels[int(scores.argmax())]
+
+
 def embed(model, aligned):
     if aligned is None:
         return ()

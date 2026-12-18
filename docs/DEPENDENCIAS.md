@@ -1,5 +1,11 @@
 # Inventario de dependencias directas
 
+El clasificador de expresiones usa los pesos [Progressive Teacher de OpenCV Zoo](https://github.com/opencv/opencv_zoo/tree/main/models/facial_expression_recognition)
+(MobileFaceNet, julio de 2022, Apache 2.0). El instalador comprueba el SHA-256
+antes de guardar `back/models/expressions.onnx`. ONNX Runtime recibe la misma
+cara alineada de 112 × 112 píxeles que el codificador de identidad, en RGB
+normalizado a [-1, 1]. Se conserva la clase de mayor puntuación.
+
 Metadatos locales de la instalación CPU de desarrollo. Algunos paquetes incluyen componentes con avisos adicionales. Revisar los archivos de licencia del paquete antes de distribuir.
 
 |Paquete|Versión|Licencia declarada|

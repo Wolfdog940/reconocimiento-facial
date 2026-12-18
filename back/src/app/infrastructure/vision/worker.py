@@ -39,6 +39,7 @@ class Worker:
     async def start(self):
         for file in (
             "face_landmarker.task",
+            "expressions.onnx",
             "det_500m.onnx",
             "det_2.5g.onnx",
             "det_10g.onnx",

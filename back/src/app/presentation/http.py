@@ -164,6 +164,10 @@ def routes(service: Service, access: Access, origins: set[str], heartbeat: int):
     async def delete(id: UUID, token=Depends(owner)):
         await service.delete(str(id), access)
 
+    @router.delete("/people/{id}/expressions", status_code=204)
+    def reset_expressions(id: UUID, token=Depends(owner)):
+        service.reset_expressions(str(id))
+
     @router.post("/recognize")
     async def recognize(request: Request, token=Depends(owner)):
         return {"faces": await service.recognizer().process(await image(request))}
@@ -193,6 +197,8 @@ def routes(service: Service, access: Access, origins: set[str], heartbeat: int):
                             raise Invalid("Envía una imagen binaria.")
                         if len(data) > 8 * 1024**2:
                             raise Large()
+                        # La sesión puede haber caducado mientras esperábamos el fotograma.
+                        access.require(token)
                         faces = await pipeline.process(data)
                         access.require(token)
                         await ws.send_json(dict(faces=faces))

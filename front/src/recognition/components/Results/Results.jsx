@@ -1,6 +1,7 @@
 import Panel from "../../../components/Panel/Panel";
 import EmptyState from "../../../components/EmptyState/EmptyState";
 import Counts from "../Counts/Counts";
+import Expression from "../Expression/Expression";
 import Action from "../../../components/Action/Action";
 import { countFaces } from "../../services/counts";
 import { ScanFace, ScanLine, Check, UserRound } from "lucide-react";
@@ -41,7 +42,15 @@ export default function Results({ faces, mode, totals, clear }) {
               </span>
               <div>
                 {f.name}
-                <p>Rostro {f.track}</p>
+                <p>
+                  Rostro {f.track}
+                  {f.known && f.expression && (
+                    <>
+                      {" "}
+                      · <Expression value={f.expression} />
+                    </>
+                  )}
+                </p>
               </div>
               <strong>{f.score == null ? "—" : f.score.toFixed(3)}</strong>
             </li>

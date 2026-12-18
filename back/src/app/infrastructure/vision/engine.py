@@ -6,7 +6,7 @@ import numpy as np
 
 from app.domain.faces import Face
 from app.infrastructure.vision.images import decode, portrait
-from app.infrastructure.vision.insight import align, detect, embed, session
+from app.infrastructure.vision.insight import align, detect, embed, expression, session
 from app.infrastructure.vision.performance import AdaptiveResolution, threads
 from app.infrastructure.vision.quality import landmarker, pose, quality
 
@@ -37,6 +37,7 @@ class Engine:
             self.detector = session(path / DETECTORS[self.tier], gpu)
             benchmark()
         self.encoder = session(path / "w600k_mbf.onnx", gpu)
+        self.expressions = session(path / "expressions.onnx", gpu)
         self.extra = session(path / "w600k_r50.onnx", gpu) if self.tier == "top" else None
         self.marker = landmarker(path / "face_landmarker.task")
         self.benchmark = round(latency * 1000, 1)
@@ -84,6 +85,9 @@ class Engine:
                     warning,
                     portrait(img, box) if vector and scan else b"",
                     deep,
+                    expression=expression(self.expressions, aligned)
+                    if vector and not scan
+                    else None,
                 )
             )
         if mode != "image":

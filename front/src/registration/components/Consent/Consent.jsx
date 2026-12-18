@@ -16,8 +16,9 @@ export default function Consent({ target, exit, repeat }) {
       <h1>{target ? "Repetir escaneo" : "Registro facial"}</h1>
       <p>
         Usaremos la cámara para guardar tu nombre, una foto frontal y los
-        vectores que permiten reconocer tu rostro en este equipo. Puedes
-        eliminarlos desde Personas.
+        vectores que permiten reconocer tu rostro en este equipo. Cuando te
+        reconozcamos, guardaremos también recuentos de expresiones faciales.
+        Puedes reiniciar las estadísticas o eliminar tu ficha desde Personas.
       </p>
       {target && (
         <p>Al guardar, se sustituirán las muestras de la ficha actual.</p>

@@ -7,7 +7,7 @@ export default function PeopleHeading() {
   return (
     <PageHeading
       title="Personas"
-      description="Gestiona los rostros registrados en este equipo."
+      description="Los porcentajes muestran la frecuencia de cada expresión desde el último reinicio. No indican cómo se siente la persona."
     >
       <Action variant="btn" as={Link} to={registration} icon={UserRoundPlus}>
         Registrar rostro

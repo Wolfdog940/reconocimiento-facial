@@ -9,6 +9,7 @@ class Match:
     person: str | None
     name: str
     score: float | None
+    expression: str | None = None
 
 
 @dataclass
@@ -71,4 +72,5 @@ def result(i: int, box: Box, m: Match):
         name=m.name,
         known=m.person is not None,
         score=round(m.score, 4) if m.score is not None else None,
+        expression=m.expression,
     )
