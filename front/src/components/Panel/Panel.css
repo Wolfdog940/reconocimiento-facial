@@ -1,0 +1,13 @@
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 3px 12px #172f5305,
+    0 1px 2px #172f5305;
+  border-radius: 22px;
+}
+@media (max-width: 680px) {
+  .panel {
+    border-radius: 18px;
+  }
+}

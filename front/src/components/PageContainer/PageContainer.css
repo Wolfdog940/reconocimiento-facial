@@ -1,0 +1,6 @@
+main {
+  max-width: 1260px;
+  width: 91%;
+  margin: auto;
+  padding: clamp(28px, 5vh, 57px) 0;
+}

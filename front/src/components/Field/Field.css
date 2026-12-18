@@ -1,0 +1,20 @@
+label {
+  font-weight: 550;
+  font-size: 14px;
+}
+input:not([type="checkbox"]),
+.field select {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  width: 100%;
+  height: 44px;
+  padding: 0 13px;
+  font-weight: 400;
+  color: var(--fg);
+  margin-top: 6px;
+}
+.field {
+  display: block;
+  width: 100%;
+}

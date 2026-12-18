@@ -1,0 +1,18 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.status i {
+  background: #a5b4cb;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+}
+.status i.green {
+  background: #17bb80;
+}
+.status i.amber {
+  background: #f4a32b;
+}

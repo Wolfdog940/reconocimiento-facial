@@ -1,0 +1,9 @@
+.login-camera {
+  width: min(100%, 32dvh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  margin: auto;
+  object-fit: cover;
+  transform: scaleX(-1);
+}

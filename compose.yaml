@@ -1,0 +1,27 @@
+services:
+  api:
+    build: ./back
+    environment:
+      IRIS_THRESHOLD: ${IRIS_THRESHOLD:-0.48}
+      IRIS_PROFILE: ${IRIS_PROFILE:-auto}
+      IRIS_GPU: ${IRIS_GPU:-auto}
+      IRIS_ORIGINS: ${IRIS_ORIGINS:-http://127.0.0.1:8000,http://localhost:8000}
+      IRIS_HEARTBEAT: ${IRIS_HEARTBEAT:-15}
+    volumes:
+      - datos:/data
+      - claves:/keys
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 10s
+      timeout: 4s
+      retries: 8
+  web:
+    build: ./front
+    ports:
+      - "127.0.0.1:8000:80"
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  datos: {}
+  claves: {}

@@ -1,0 +1,37 @@
+name: Validación
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: sudo apt-get update && sudo apt-get install -y libgl1 libportaudio2
+      - run: |
+          cd back
+          python -m venv .venv
+          source .venv/bin/activate
+          pip install -r dev.txt
+          python assets.py --tests
+          ruff format --check src tests
+          ruff check src tests
+          mypy src
+          pytest
+          python coverage_gate.py
+          pip-audit -r requirements.txt --no-deps --disable-pip
+      - run: |
+          cd front
+          npm ci
+          npm audit
+          npm run lint
+          npm run test
+          npm run build
+          npx playwright install --with-deps chromium
+          npm run test:e2e

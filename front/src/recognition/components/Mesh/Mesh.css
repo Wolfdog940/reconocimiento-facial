@@ -1,0 +1,88 @@
+.mesh {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    ellipse at 50% 49%,
+    #153d70 0%,
+    #0b2143 40%,
+    #070f20 85%
+  );
+}
+.mesh:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#87baff0d 1px, transparent 1px),
+    linear-gradient(90deg, #87baff0d 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse, #000 38%, transparent 92%);
+}
+.reticle {
+  position: relative;
+  width: min(67cqh, 65cqw);
+  aspect-ratio: 0.9;
+}
+.reticle canvas {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 8px #238bff88);
+}
+.reticle i {
+  width: 10%;
+  height: 9%;
+  border: 2px solid #68beff;
+  border-width: 2px 0 0 2px;
+  border-radius: 13px 0 0 0;
+  position: absolute;
+  background: none;
+}
+.reticle i:nth-child(2) {
+  right: 0;
+  transform: rotate(90deg);
+}
+.reticle i:nth-child(3) {
+  bottom: 0;
+  transform: rotate(-90deg);
+}
+.reticle i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  transform: rotate(180deg);
+}
+.laser {
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  top: 46%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #138df7 23%,
+    #aeffff 50%,
+    #138df7 77%,
+    transparent
+  );
+  filter: drop-shadow(0 0 6px #42caff);
+}
+.laser:before {
+  content: "";
+  position: absolute;
+  inset: -35px 0 0;
+  background: linear-gradient(transparent, #2bacff40);
+  mask-image: linear-gradient(90deg, transparent, #000, transparent);
+}
+.busy .laser {
+  animation: move 1.6s ease infinite alternate;
+}
+@keyframes move {
+  from {
+    top: 12%;
+  }
+  to {
+    top: 90%;
+  }
+}

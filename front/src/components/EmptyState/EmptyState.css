@@ -1,0 +1,17 @@
+.empty {
+  margin: auto;
+  text-align: center;
+  padding: 33px 4px 12px;
+  max-width: 238px;
+}
+.empty svg {
+  width: 43px;
+  height: 43px;
+  color: #8da2bf;
+  stroke-width: 1.4;
+  margin: 0 auto 15px;
+}
+.empty p {
+  margin-top: 7px;
+  font-size: 14px;
+}

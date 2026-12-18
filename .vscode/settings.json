@@ -1,0 +1,1 @@
+{"python.defaultInterpreterPath":"${workspaceFolder}/back/.venv","python.analysis.extraPaths":["./back/src"],"python.testing.pytestEnabled":true,"python.testing.cwd":"${workspaceFolder}/back"}

@@ -1,0 +1,7 @@
+services:
+  api:
+    build:
+      context: ./back
+      args:
+        REQUIREMENTS: gpu.txt
+    gpus: all

@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Iris · FastAPI",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "cwd": "${workspaceFolder}/back",
+      "args": [
+        "app.bootstrap.factory:create",
+        "--factory",
+        "--app-dir",
+        "src",
+        "--no-access-log",
+        "--ws-max-queue",
+        "1"
+      ],
+      "subProcess": true,
+      "justMyCode": true
+    },
+    {
+      "name": "Iris · React",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/front/src",
+      "preLaunchTask": "Iris · Vite"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+.app-modal .MuiPaper-root {
+  padding: 28px;
+  width: min(410px, 92vw);
+  margin: 14px;
+  background: var(--panel);
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  box-shadow: 0 26px 90px #0003;
+}
+.app-modal .MuiBackdrop-root {
+  background: #06163277;
+  backdrop-filter: blur(8px);
+}

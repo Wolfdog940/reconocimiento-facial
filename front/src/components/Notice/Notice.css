@@ -1,0 +1,12 @@
+[role="alert"] {
+  padding: 14px 18px;
+  border-radius: 13px;
+  background: var(--alert);
+  color: var(--red);
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+[role="alert"] button {
+  margin-left: 10px;
+  text-decoration: underline;
+}

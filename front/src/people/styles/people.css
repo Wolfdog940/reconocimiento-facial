@@ -1,0 +1,63 @@
+.directory {
+  padding: clamp(16px, 3vw, 30px);
+}
+.search {
+  max-width: 460px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+  position: relative;
+}
+.search svg {
+  position: absolute;
+  left: 13px;
+  width: 19px;
+  color: var(--muted);
+}
+.search input[type="search"] {
+  margin: 0;
+  padding-left: 44px;
+}
+.directory article {
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  overflow-wrap: anywhere;
+}
+.directory article img {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+}
+.directory article p {
+  font-size: 14px;
+  margin-top: 6px;
+}
+.directory article div:last-child {
+  margin-left: auto;
+}
+.directory .icon {
+  display: grid;
+  place-items: center;
+}
+.directory a svg {
+  width: 20px;
+}
+.directory .empty {
+  padding: 50px 0 80px;
+}
+@media (max-width: 620px) {
+  .directory article {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+  }
+  .directory article img {
+    width: 52px;
+    height: 52px;
+  }
+  .directory article div:last-child {
+    grid-column: 2;
+  }
+}

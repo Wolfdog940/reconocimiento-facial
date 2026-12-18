@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!gpu.txt
+!assets.py
+!src/
+**/__pycache__
