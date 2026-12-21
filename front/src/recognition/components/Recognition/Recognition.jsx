@@ -8,7 +8,7 @@ import EngineStatus from "../EngineStatus/EngineStatus";
 import { useOutletContext } from "react-router-dom";
 import { useCameraStore } from "../../../store/camera";
 import { reason } from "../../../components/Notice/reason";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { openCamera, devices, release } from "../../../services/camera";
 import { analyze, streamVideo } from "../../services/recognize";
 
@@ -26,8 +26,12 @@ export default function Recognition() {
     [latency, setLatency] = useState(null),
     [error, setError] = useState("");
   const video = useRef(null),
+    engine = useRef(null),
     dispose = useRef(() => {}),
     epoch = useRef(0);
+  const updateEngine = useCallback((system) => {
+    engine.current = system;
+  }, []);
   useEffect(() => {
     const generation = epoch;
     const refresh = () =>
@@ -94,6 +98,7 @@ export default function Recognition() {
           setError("");
         },
         (e) => setError(reason(e)),
+        () => engine.current,
       );
     } catch (e) {
       if (task === epoch.current) {
@@ -170,7 +175,11 @@ export default function Recognition() {
             totals={totals}
             clear={() => setTotals(null)}
           />
-          <EngineStatus authenticated={auth?.authenticated} latency={latency} />
+          <EngineStatus
+            authenticated={auth?.authenticated}
+            latency={latency}
+            onSystem={updateEngine}
+          />
         </aside>
       </div>
     </>

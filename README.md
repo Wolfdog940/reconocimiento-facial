@@ -69,6 +69,14 @@ El perfil se elige con medidas del detector al arrancar. Se puede consultar el p
 | Equilibrado | SCRFD 2.5G y MobileFaceNet |
 | Alto rendimiento | SCRFD 10G, MobileFaceNet y ResNet50 |
 
+En reconocimiento en directo, el navegador usa la resolución que comunica el
+motor al iniciar y en cada actualización de estado. En CPU con perfil ligero
+o equilibrado, el ancho máximo del JPEG es 1,5 veces la resolución del detector,
+con un mínimo de 640 y un máximo de 960 píxeles. Con CUDA, perfil alto o sin
+datos del motor, se mantiene el límite de 960. El vídeo conserva sus proporciones
+y nunca se amplía. La vista previa, las fotos subidas, el registro y el acceso
+facial conservan su resolución habitual.
+
 El instalador busca un controlador NVIDIA con CUDA 13 mediante nvidia-smi. Se puede forzar `py -3.13 install.py --gpu --dev` o `--cpu --dev`. Se instala una sola variante de ONNX Runtime. El paquete de GPU incluye bibliotecas específicas de NVIDIA. En caso de incompatibilidad, revisar el [proveedor CUDA de ONNX Runtime](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html) y comprobar el proveedor activo. La GPU integrada Intel de este equipo utiliza el perfil CPU. La selección de GPU no garantiza una velocidad determinada.
 
 ## Configuración

@@ -18,13 +18,13 @@ export async function openCamera(id) {
     audio: false,
   });
 }
-export function frame(video, square = false) {
+export function frame(video, square = false, maxWidth = 960) {
   const c = document.createElement("canvas");
   const w = video.videoWidth,
     h = video.videoHeight;
   if (!w || !h) throw new DOMException("Video", "NoFrame");
   const side = Math.min(w, h);
-  c.width = square ? Math.min(side, 640) : Math.min(960, w);
+  c.width = square ? Math.min(side, 640) : Math.min(maxWidth, w);
   c.height = square ? c.width : Math.round((h * c.width) / w);
   c.getContext("2d").drawImage(
     video,

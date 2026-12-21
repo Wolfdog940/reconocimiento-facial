@@ -1,15 +1,17 @@
 import asyncio
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, process_time
 
 import cv2
 import numpy as np
+import onnxruntime as ort
 import pytest
 
 from app.domain.errors import BadImage, Busy, Large, Unavailable
 from app.infrastructure.vision.engine import profile
 from app.infrastructure.vision.images import decode
-from app.infrastructure.vision.performance import AdaptiveResolution
+from app.infrastructure.vision.insight import session
+from app.infrastructure.vision.performance import AdaptiveResolution, threads
 from app.infrastructure.vision.quality import quality
 from app.infrastructure.vision.worker import Worker, analyze, load
 
@@ -25,6 +27,29 @@ def test_adaptation():
     for _ in range(64):
         controller.update(0.4)
     assert controller.size == 320
+
+
+@pytest.mark.parametrize("gpu", [False, True])
+def test_cpu_waits_between_models(gpu):
+    detector = session(Path("models/det_500m.onnx"), gpu)
+    options = detector.get_session_options()
+    assert options.intra_op_num_threads == threads()
+    assert options.get_session_config_entry("session.intra_op.allow_spinning") == "0"
+    assert "CPUExecutionProvider" in detector.get_providers()
+    if not gpu or "CUDAExecutionProvider" not in ort.get_available_providers():
+        assert detector.get_providers() == ["CPUExecutionProvider"]
+
+
+def test_cuda_load_failure_uses_cpu_wait_policy(monkeypatch):
+    def unavailable():
+        raise OSError("CUDA")
+
+    monkeypatch.setattr(ort, "get_available_providers", lambda: ["CUDAExecutionProvider"])
+    monkeypatch.setattr(ort, "preload_dlls", unavailable)
+    detector = session(Path("models/det_500m.onnx"), True)
+    assert detector.get_providers() == ["CPUExecutionProvider"]
+    options = detector.get_session_options()
+    assert options.get_session_config_entry("session.intra_op.allow_spinning") == "0"
 
 
 @pytest.mark.parametrize("tier", ["light", "balanced", "top"])
@@ -48,11 +73,12 @@ def test_profiles(tier, monkeypatch, photos):
             assert face.expression is None
         assert analyze(Path("tests/images/astronaut.png").read_bytes(), "scan")[0][0].warning
         times = []
+        cpu = process_time()
         for _ in range(8):
             start = perf_counter()
             assert len(analyze(pair, "video")[0]) == 2
             times.append(perf_counter() - start)
-        print("dos caras mediana", np.median(times))
+        print("dos caras mediana", np.median(times), "CPU por imagen", (process_time() - cpu) / 8)
 
 
 def test_quality(photos):

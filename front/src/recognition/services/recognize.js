@@ -3,7 +3,20 @@ import { videoCounts } from "./counts";
 import { frame } from "../../services/camera";
 export const analyze = (file, signal) =>
   api("/recognize", "POST", file, { signal });
-export function streamVideo(video, report, failed) {
+
+function captureWidth(engine) {
+  if (
+    engine?.provider !== "CPUExecutionProvider" ||
+    !["light", "balanced"].includes(engine.profile) ||
+    !Number.isInteger(engine.resolution) ||
+    engine.resolution <= 0
+  )
+    return 960;
+  // Mantén la proporción 960/640 del detector a máxima resolución.
+  return Math.max(640, Math.min(960, Math.round(engine.resolution * 1.5)));
+}
+
+export function streamVideo(video, report, failed, getEngine) {
   const counts = videoCounts();
   let closed = false,
     socket,
@@ -22,12 +35,13 @@ export function streamVideo(video, report, failed) {
     async function send() {
       if (closed || ws.readyState !== 1) return;
       try {
-        const blob = await frame(video);
+        const blob = await frame(video, false, captureWidth(getEngine?.()));
         if (closed || ws.readyState !== 1) return;
         start = performance.now();
         ws.send(blob);
         watchdog = setTimeout(() => ws.close(), 32000);
       } catch (e) {
+        if (closed || ws.readyState !== 1) return;
         failed(e);
         ws.close();
       }

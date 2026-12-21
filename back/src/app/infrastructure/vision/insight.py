@@ -22,6 +22,9 @@ REFERENCE = np.array(
 def session(path: Path, gpu: bool):
     options = ort.SessionOptions()
     options.intra_op_num_threads = threads()
+    # Cada modelo tiene su propio grupo de hilos de CPU. Los inactivos
+    # deben dormir mientras se ejecutan los demás, también al caer de CUDA a CPU.
+    options.add_session_config_entry("session.intra_op.allow_spinning", "0")
     options.log_severity_level = 3
     providers = ["CPUExecutionProvider"]
     if gpu and "CUDAExecutionProvider" in ort.get_available_providers():
